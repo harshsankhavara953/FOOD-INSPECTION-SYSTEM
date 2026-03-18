@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Hardware</class>
+ <widget class="QWidget" name="Hardware">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>700</height></rect></property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>20</number></property>
+   <property name="leftMargin"><number>28</number></property><property name="topMargin"><number>24</number></property>
+   <property name="rightMargin"><number>28</number></property><property name="bottomMargin"><number>20</number></property>
+   <!-- Title -->
+   <item>
+    <layout class="QHBoxLayout">
+     <item><widget class="QLabel" name="iconHw"><property name="pixmap"><pixmap resource="img.qrc">:/images/hardware.png</pixmap></property><property name="maximumSize"><size><width>28</width><height>28</height></size></property><property name="scaledContents"><bool>true</bool></property></widget></item>
+     <item><widget class="QLabel" name="lblTitle"><property name="text"><string>Hardware Monitor</string></property><property name="styleSheet"><string>font-size:24px;font-weight:800;</string></property></widget></item>
+     <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+    </layout>
+   </item>
+   <!-- Row 1: CPU, GPU Temp, RAM -->
+   <item>
+    <layout class="QHBoxLayout" name="cardsRow1">
+     <property name="spacing"><number>16</number></property>
+     <!-- CPU Card -->
+     <item>
+      <widget class="QFrame" name="cpuCard">
+       <property name="minimumSize"><size><width>0</width><height>180</height></size></property>
+       <property name="styleSheet"><string>QFrame#cpuCard{background-color:palette(base);border-radius:14px;border:1px solid palette(mid);}</string></property>
+       <layout class="QVBoxLayout">
+        <property name="leftMargin"><number>24</number></property><property name="topMargin"><number>20</number></property>
+        <property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>20</number></property>
+        <property name="spacing"><number>12</number></property>
+        <item><widget class="QLabel" name="lblCpuTitle"><property name="text"><string>CPU Usage</string></property><property name="styleSheet"><string>font-size:16px;font-weight:700;</string></property></widget></item>
+        <item><widget class="QProgressBar" name="cpuBar"><property name="minimum"><number>0</number></property><property name="maximum"><number>100</number></property><property name="value"><number>0</number></property><property name="minimumSize"><size><width>0</width><height>16</height></size></property><property name="textVisible"><bool>false</bool></property></widget></item>
+        <item><widget class="QLabel" name="lblCpuValue"><property name="text"><string>0%</string></property><property name="styleSheet"><string>font-size:32px;font-weight:800;color:#16a34a;</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+     <!-- GPU Temp Card -->
+     <item>
+      <widget class="QFrame" name="gpuCard">
+       <property name="minimumSize"><size><width>0</width><height>180</height></size></property>
+       <property name="styleSheet"><string>QFrame#gpuCard{background-color:palette(base);border-radius:14px;border:1px solid palette(mid);}</string></property>
+       <layout class="QVBoxLayout">
+        <property name="leftMargin"><number>24</number></property><property name="topMargin"><number>20</number></property>
+        <property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>20</number></property>
+        <property name="spacing"><number>12</number></property>
+        <item><widget class="QLabel" name="lblGpuTitle"><property name="text"><string>GPU Temperature</string></property><property name="styleSheet"><string>font-size:16px;font-weight:700;</string></property></widget></item>
+        <item><widget class="QProgressBar" name="gpuBar"><property name="minimum"><number>0</number></property><property name="maximum"><number>100</number></property><property name="value"><number>0</number></property><property name="minimumSize"><size><width>0</width><height>16</height></size></property><property name="textVisible"><bool>false</bool></property></widget></item>
+        <item><widget class="QLabel" name="lblGpuValue"><property name="text"><string>0°C</string></property><property name="styleSheet"><string>font-size:32px;font-weight:800;color:#f59e0b;</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+     <!-- RAM Card -->
+     <item>
+      <widget class="QFrame" name="ramCard">
+       <property name="minimumSize"><size><width>0</width><height>180</height></size></property>
+       <property name="styleSheet"><string>QFrame#ramCard{background-color:palette(base);border-radius:14px;border:1px solid palette(mid);}</string></property>
+       <layout class="QVBoxLayout">
+        <property name="leftMargin"><number>24</number></property><property name="topMargin"><number>20</number></property>
+        <property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>20</number></property>
+        <property name="spacing"><number>12</number></property>
+        <item><widget class="QLabel" name="lblRamTitle"><property name="text"><string>RAM Usage</string></property><property name="styleSheet"><string>font-size:16px;font-weight:700;</string></property></widget></item>
+        <item><widget class="QProgressBar" name="ramBar"><property name="minimum"><number>0</number></property><property name="maximum"><number>100</number></property><property name="value"><number>0</number></property><property name="minimumSize"><size><width>0</width><height>16</height></size></property><property name="textVisible"><bool>false</bool></property></widget></item>
+        <item><widget class="QLabel" name="lblRamValue"><property name="text"><string>0%</string></property><property name="styleSheet"><string>font-size:32px;font-weight:800;color:#2563eb;</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <!-- Row 2: Software Uptime, Number of Cores -->
+   <item>
+    <layout class="QHBoxLayout" name="cardsRow2">
+     <property name="spacing"><number>16</number></property>
+     <!-- Software Uptime Card -->
+     <item>
+      <widget class="QFrame" name="uptimeCard">
+       <property name="minimumSize"><size><width>0</width><height>140</height></size></property>
+       <property name="styleSheet"><string>QFrame#uptimeCard{background-color:palette(base);border-radius:14px;border:1px solid palette(mid);}</string></property>
+       <layout class="QVBoxLayout">
+        <property name="leftMargin"><number>24</number></property><property name="topMargin"><number>18</number></property>
+        <property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>18</number></property>
+        <item><widget class="QLabel" name="lblUptimeTitle"><property name="text"><string>Software Uptime</string></property><property name="styleSheet"><string>font-size:16px;font-weight:700;</string></property></widget></item>
+        <item><widget class="QLabel" name="lblUptimeValue"><property name="text"><string>00h 00m 00s</string></property><property name="styleSheet"><string>font-size:32px;font-weight:800;color:#8b5cf6;</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+     <!-- Number of Cores Card -->
+     <item>
+      <widget class="QFrame" name="coresCard">
+       <property name="minimumSize"><size><width>0</width><height>140</height></size></property>
+       <property name="styleSheet"><string>QFrame#coresCard{background-color:palette(base);border-radius:14px;border:1px solid palette(mid);}</string></property>
+       <layout class="QVBoxLayout">
+        <property name="leftMargin"><number>24</number></property><property name="topMargin"><number>18</number></property>
+        <property name="rightMargin"><number>24</number></property><property name="bottomMargin"><number>18</number></property>
+        <item><widget class="QLabel" name="lblCoresTitle"><property name="text"><string>Number of Cores</string></property><property name="styleSheet"><string>font-size:16px;font-weight:700;</string></property></widget></item>
+        <item><widget class="QLabel" name="lblCoresValue"><property name="text"><string>--</string></property><property name="styleSheet"><string>font-size:32px;font-weight:800;color:#0ea5e9;</string></property></widget></item>
+        <item><widget class="QLabel" name="lblCoresDetail"><property name="text"><string>Logical Processors</string></property><property name="styleSheet"><string>font-size:13px;font-weight:600;color:#64748b;</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+  </layout>
+ </widget>
+ <resources><include location="img.qrc"/></resources>
+</ui>

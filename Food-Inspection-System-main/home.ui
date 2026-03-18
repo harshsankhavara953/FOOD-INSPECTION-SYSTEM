@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Home</class>
+ <widget class="QWidget" name="Home">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>950</width><height>700</height></rect></property>
+  <layout class="QHBoxLayout" name="mainLayout">
+   <property name="spacing"><number>20</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>24</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>24</number></property>
+   <!-- LEFT: Camera area -->
+   <item>
+    <layout class="QVBoxLayout" name="leftCol">
+     <property name="spacing"><number>14</number></property>
+     <!-- Camera Card -->
+     <item>
+      <widget class="QFrame" name="cameraCard">
+       <property name="styleSheet"><string>QFrame#cameraCard{background-color:palette(base);border-radius:14px;border:1px solid palette(mid);}</string></property>
+       <layout class="QVBoxLayout" name="cameraLayout">
+        <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>16</number></property>
+        <property name="spacing"><number>12</number></property>
+        <item>
+         <layout class="QHBoxLayout">
+          <item><widget class="QLabel" name="iconCamera"><property name="pixmap"><pixmap resource="img.qrc">:/images/camera.png</pixmap></property><property name="maximumSize"><size><width>24</width><height>24</height></size></property><property name="scaledContents"><bool>true</bool></property></widget></item>
+          <item><widget class="QLabel" name="lblCameraTitle"><property name="text"><string>Camera Preview</string></property><property name="styleSheet"><string>font-size:18px;font-weight:700;</string></property></widget></item>
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+         </layout>
+        </item>
+        <item alignment="Qt::AlignHCenter">
+         <widget class="QLabel" name="cameraPreview">
+          <property name="minimumSize"><size><width>480</width><height>340</height></size></property>
+          <property name="maximumSize"><size><width>520</width><height>380</height></size></property>
+          <property name="text"><string>Camera Preview</string></property>
+          <property name="alignment"><set>Qt::AlignCenter</set></property>
+          <property name="styleSheet"><string>background-color:#1e293b;border-radius:12px;color:#64748b;font-size:18px;font-weight:600;</string></property>
+         </widget>
+        </item>
+        <!-- Buttons -->
+        <item>
+         <layout class="QHBoxLayout" name="btnRow">
+          <property name="spacing"><number>12</number></property>
+          <item>
+           <widget class="QPushButton" name="btnStart">
+            <property name="text"><string>  Start</string></property>
+            <property name="minimumSize"><size><width>140</width><height>48</height></size></property>
+            <property name="icon"><iconset resource="img.qrc"><normaloff>:/images/start.png</normaloff></iconset></property>
+            <property name="iconSize"><size><width>22</width><height>22</height></size></property>
+            <property name="styleSheet"><string>background-color:#16a34a;color:white;font-weight:700;font-size:15px;border-radius:10px;</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnStop">
+            <property name="text"><string>  Stop</string></property>
+            <property name="minimumSize"><size><width>140</width><height>48</height></size></property>
+            <property name="enabled"><bool>false</bool></property>
+            <property name="icon"><iconset resource="img.qrc"><normaloff>:/images/stop.png</normaloff></iconset></property>
+            <property name="iconSize"><size><width>22</width><height>22</height></size></property>
+            <property name="styleSheet"><string>background-color:#dc2626;color:white;font-weight:700;font-size:15px;border-radius:10px;</string></property>
+           </widget>
+          </item>
+          <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <!-- Status Label -->
+     <item>
+      <widget class="QLabel" name="lblStatus">
+       <property name="text"><string>Session Stopped</string></property>
+       <property name="styleSheet"><string>font-size:14px;font-weight:600;padding:6px 12px;color:#64748b;</string></property>
+      </widget>
+     </item>
+     <!-- Navigation buttons: View Logs / View Hardware -->
+     <item>
+      <layout class="QHBoxLayout" name="navBtnRow">
+       <property name="spacing"><number>12</number></property>
+       <item>
+        <widget class="QPushButton" name="btnViewLogs">
+         <property name="text"><string>View Logs</string></property>
+         <property name="icon"><iconset resource="img.qrc"><normaloff>:/images/log.png</normaloff></iconset></property>
+         <property name="iconSize"><size><width>20</width><height>20</height></size></property>
+         <property name="minimumSize"><size><width>140</width><height>40</height></size></property>
+         <property name="styleSheet"><string>font-weight:600;font-size:13px;border-radius:8px;</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnViewHardware">
+         <property name="text"><string>View Hardware</string></property>
+         <property name="icon"><iconset resource="img.qrc"><normaloff>:/images/hardware.png</normaloff></iconset></property>
+         <property name="iconSize"><size><width>20</width><height>20</height></size></property>
+         <property name="minimumSize"><size><width>140</width><height>40</height></size></property>
+         <property name="styleSheet"><string>font-weight:600;font-size:13px;border-radius:8px;</string></property>
+        </widget>
+       </item>
+       <item><spacer><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+      </layout>
+     </item>
+     <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+    </layout>
+   </item>
+   <!-- RIGHT: Results -->
+   <item>
+    <layout class="QVBoxLayout" name="rightCol">
+     <property name="spacing"><number>14</number></property>
+     <!-- Session Timer Card -->
+     <item>
+      <widget class="QFrame" name="timerCard">
+       <property name="styleSheet"><string>QFrame#timerCard{background-color:palette(base);border-radius:14px;border:1px solid palette(mid);}</string></property>
+       <layout class="QVBoxLayout">
+        <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>14</number></property>
+        <property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>14</number></property>
+        <item>
+         <widget class="QLabel" name="lblTimerTitle">
+          <property name="text"><string>Session Timer</string></property>
+          <property name="styleSheet"><string>font-size:14px;font-weight:700;color:#64748b;</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblSessionTime">
+          <property name="text"><string>00:00:00</string></property>
+          <property name="styleSheet"><string>font-size:36px;font-weight:800;color:#2563eb;</string></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <!-- Detection Results Card -->
+     <item>
+      <widget class="QFrame" name="detectionCard">
+       <property name="styleSheet"><string>QFrame#detectionCard{background-color:palette(base);border-radius:14px;border:1px solid palette(mid);}</string></property>
+       <layout class="QGridLayout" name="detGrid">
+        <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>16</number></property>
+        <property name="horizontalSpacing"><number>20</number></property>
+        <property name="verticalSpacing"><number>10</number></property>
+        <item row="0" column="0" colspan="2"><widget class="QLabel" name="lblDetTitle"><property name="text"><string>Detection Results</string></property><property name="styleSheet"><string>font-size:16px;font-weight:700;</string></property></widget></item>
+        <item row="1" column="0"><widget class="QLabel"><property name="text"><string>Food Name:</string></property><property name="styleSheet"><string>font-weight:600;</string></property></widget></item>
+        <item row="1" column="1"><widget class="QLabel" name="lblFoodName"><property name="text"><string>--</string></property></widget></item>
+        <item row="2" column="0"><widget class="QLabel"><property name="text"><string>Category:</string></property><property name="styleSheet"><string>font-weight:600;</string></property></widget></item>
+        <item row="2" column="1"><widget class="QLabel" name="lblCategory"><property name="text"><string>--</string></property></widget></item>
+        <item row="3" column="0"><widget class="QLabel"><property name="text"><string>Result:</string></property><property name="styleSheet"><string>font-weight:600;</string></property></widget></item>
+        <item row="3" column="1"><widget class="QLabel" name="lblResult"><property name="text"><string>--</string></property></widget></item>
+        <item row="4" column="0"><widget class="QLabel"><property name="text"><string>Confidence:</string></property><property name="styleSheet"><string>font-weight:600;</string></property></widget></item>
+        <item row="4" column="1"><widget class="QLabel" name="lblConfidence"><property name="text"><string>--</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+     <!-- Counters Card -->
+     <item>
+      <widget class="QFrame" name="countersCard">
+       <property name="styleSheet"><string>QFrame#countersCard{background-color:palette(base);border-radius:14px;border:1px solid palette(mid);}</string></property>
+       <layout class="QGridLayout" name="countersGrid">
+        <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>16</number></property>
+        <property name="horizontalSpacing"><number>20</number></property>
+        <property name="verticalSpacing"><number>10</number></property>
+        <item row="0" column="0" colspan="2"><widget class="QLabel" name="lblCountersTitle"><property name="text"><string>Summary</string></property><property name="styleSheet"><string>font-size:16px;font-weight:700;</string></property></widget></item>
+        <item row="1" column="0"><widget class="QLabel"><property name="text"><string>Total:</string></property><property name="styleSheet"><string>font-weight:600;</string></property></widget></item>
+        <item row="1" column="1"><widget class="QLabel" name="lblTotal"><property name="text"><string>0</string></property><property name="styleSheet"><string>font-size:18px;font-weight:700;color:#2563eb;</string></property></widget></item>
+        <item row="2" column="0"><widget class="QLabel"><property name="text"><string>Good:</string></property><property name="styleSheet"><string>font-weight:600;</string></property></widget></item>
+        <item row="2" column="1"><widget class="QLabel" name="lblGood"><property name="text"><string>0</string></property><property name="styleSheet"><string>font-size:18px;font-weight:700;color:#16a34a;</string></property></widget></item>
+        <item row="3" column="0"><widget class="QLabel"><property name="text"><string>Bad:</string></property><property name="styleSheet"><string>font-weight:600;</string></property></widget></item>
+        <item row="3" column="1"><widget class="QLabel" name="lblBad"><property name="text"><string>0</string></property><property name="styleSheet"><string>font-size:18px;font-weight:700;color:#dc2626;</string></property></widget></item>
+       </layout>
+      </widget>
+     </item>
+     <item><spacer><property name="orientation"><enum>Qt::Vertical</enum></property></spacer></item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources><include location="img.qrc"/></resources>
+</ui>

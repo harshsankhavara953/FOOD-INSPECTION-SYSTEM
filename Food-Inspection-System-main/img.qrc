@@ -1,0 +1,19 @@
+<RCC>
+    <qresource prefix="/">
+        <file>images/logo.png</file>
+        <file>images/start.png</file>
+        <file>images/stop.png</file>
+        <file>images/close.png</file>
+        <file>images/help.png</file>
+        <file>images/home.png</file>
+        <file>images/logout.png</file>
+        <file>images/report.png</file>
+        <file>images/camera.png</file>
+        <file>images/pdf.png</file>
+        <file>images/setting.png</file>
+        <file>images/back.png</file>
+        <file>images/ishitva.png</file>
+        <file>images/log.png</file>
+        <file>images/hardware.png</file>
+    </qresource>
+</RCC>
